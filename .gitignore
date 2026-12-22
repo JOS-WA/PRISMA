@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+modelos/
+Resultados/
+*.wav
+*.mp3
+*.flac
+*.th
+.env

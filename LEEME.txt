@@ -1,0 +1,41 @@
+PISTAS 0.1 | Windows x64 | Prueba local con CPU
+
+1. Extrae la carpeta a una ruta corta en la que puedas escribir, por ejemplo
+   dentro de Documentos. Deja unos 3 GB libres para instalar y probar.
+2. Necesitas Python 3.12 o 3.11 de 64 bits con pip, venv y Tcl/Tk.
+   Si te falta, instala la versión completa desde https://www.python.org/downloads/windows/
+   o ejecuta en PowerShell: winget install -e --id Python.Python.3.12
+3. Abre INICIAR.bat con doble clic. Conserva abierta la consola. La primera
+   vez se prepara un entorno independiente en .venv mediante pip y PyPI.
+4. Selecciona un WAV, FLAC o MP3 mono o estéreo. Escoge 6 o 4 pistas.
+   La primera separación descarga solo el modelo elegido desde Meta.
+   Los modelos se verifican por SHA-256 y quedan en modelos para reutilizarlos.
+   La aplicación no envía el audio a ningún servidor. Si quieres mantenerlo
+   en local elige una carpeta fuera de OneDrive u otros servicios de sincronización.
+5. Prueba 30 segundos. Si la intro es silenciosa, usa un recorte con varios
+   instrumentos o desmarca la casilla para separar la canción completa.
+
+RESULTADO
+Se abre una carpeta nueva por ejecución, con Informe.txt y WAV de 24 bits
+a 44,1 kHz estéreo. Para Ableton, importa cada pista en un canal distinto,
+alinea los inicios y desactiva Warp para escuchar la sincronía original.
+El programa aplica una ganancia común si hace falta evitar recortes.
+6 pistas consumen unos 95 MB por minuto de canción. 4 pistas, unos 64 MB.
+El modelo de 6 pistas ocupa 55 MB y el de 4 ocupa 84,14 MB.
+Las pistas son estimaciones. Puede haber sonido de otros instrumentos y
+artefactos, especialmente en piano. Otros agrupa el resto de la mezcla.
+
+SI FALLA
+Si no arranca, revisa la consola y el archivo instalacion.log si existe.
+Si falla durante la separación, revisa error.log. Oculta rutas personales
+antes de compartir registros. Si mueves la carpeta después de instalar,
+borra solo .venv y abre INICIAR.bat para regenerarla. Los audios permanecen.
+Si falla la descarga del modelo, comprueba la conexión y repite.
+Si Windows indica que falta VCRUNTIME o MSVCP, revisa el redistribuible
+Microsoft Visual C++ x64. No hace falta configurar CUDA, ROCm ni FFmpeg.
+Para recuperar espacio puedes borrar modelos y .venv con Pistas cerrado.
+Conserva la carpeta Resultados si quieres guardar tus mezclas.
+
+Motor: Demucs 4.0.1 de Meta, htdemucs_6s y htdemucs.
+https://github.com/facebookresearch/demucs
+Prototipo con código fuente incluido. Sin reproducción ni mezcla integradas.
